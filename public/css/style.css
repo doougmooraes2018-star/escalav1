@@ -1,0 +1,73 @@
+:root{
+  --bg: #f9f9f9;
+  --card: #fff;
+  --primary: #4a90e2;
+  --primary-dark: #357ab8;
+  --muted: #f0f0f0;
+  --success: #2ecc71;
+  --danger: #ffb3b3;
+  --gap: 0.5rem;
+  --radius: 6px;
+  --maxw: 900px;
+  --pad: 1rem;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#222}
+.container,main.center{display:flex;flex-direction:column;gap:var(--gap);align-items:center;padding:var(--pad);max-width:var(--maxw);margin-inline:auto}
+
+/* Header */
+header{width:100%;background:var(--primary);color:#fff;padding:.75rem 1rem;border-radius:0 0 var(--radius) var(--radius);display:flex;align-items:center;justify-content:space-between}
+header h1{font-size:1.15rem}
+#logout-btn{background:transparent;border:0;color:#fff;cursor:pointer;font-weight:600}
+
+/* Sections */
+.portal-section{width:100%;background:var(--card);padding:1rem;border-radius:var(--radius);box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.portal-section + .portal-section{margin-top:.75rem}
+
+/* Controls / Buttons (reutilizáveis) */
+button, .btn {cursor:pointer;border:0;padding:.45rem .75rem;border-radius:6px;background:var(--primary);color:#fff;font-weight:600}
+button:hover, .btn:hover{background:var(--primary-dark)}
+.small-btn{padding:.25rem .5rem;font-size:.9rem}
+
+/* Grid calendário */
+.calendar-row{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;background:var(--muted);padding:.4rem;border-radius:4px;font-weight:700;color:#555}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:.5rem}
+.calendar-grid .day{background:var(--card);min-height:78px;padding:.5rem;border:1px solid #e6e6e6;border-radius:6px;position:relative;display:flex;flex-direction:column;gap:.35rem;overflow:hidden;transition:transform .12s,box-shadow .12s}
+.calendar-grid .day:hover{transform:translateY(-4px);box-shadow:0 6px 18px rgba(0,0,0,.04)}
+.calendar-grid .day header{font-weight:700;font-size:.95rem}
+
+/* nomes dentro do dia */
+.assigned-list{display:flex;flex-direction:column;gap:4px;font-size:.82rem;margin-top:auto}
+.assigned-name{padding:4px 6px;border-radius:6px;background:rgba(0,0,0,.04);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.assigned-me{background:rgba(46,204,113,.12);border:1px solid rgba(46,204,113,.22);font-weight:700}
+.assigned-other{opacity:.95}
+
+/* estados */
+.my-day{box-shadow:0 0 0 3px rgba(46,204,113,.08)}
+.holiday{background:#fff5f5;border-color:var(--danger)}
+.no-assignment{color:#9aa;display:flex;align-items:center;justify-content:center;height:100%}
+
+/* Chat */
+.chat-window{height:200px;overflow:auto;border:1px solid #e6e6e6;padding:.5rem;background:var(--bg);border-radius:6px}
+.chat-me{text-align:right;margin:.25rem 0}
+.chat-other{text-align:left;margin:.25rem 0}
+.chat-user{font-weight:700;margin-right:.3rem}
+
+/* Swap list */
+.swap-list{list-style:none;padding:0;margin-top:.5rem;display:flex;flex-direction:column;gap:.4rem}
+.swap-list li{background:#fbfbfb;border:1px solid #eee;padding:.45rem;border-radius:6px;font-size:.95rem}
+
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:1rem;z-index:60}
+.modal-content{width:100%;max-width:380px;background:var(--card);padding:1rem;border-radius:8px}
+.checkbox-list{max-height:200px;overflow:auto;padding-right:6px}
+
+/* responsividade (desktop maior) */
+@media(min-width:900px){
+  .calendar-grid .day{min-height:110px;padding:1rem}
+  .chat-window{height:260px}
+}
+
+/* utilitários */
+.hidden{display:none}

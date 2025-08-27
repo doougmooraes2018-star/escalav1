@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Meu Perfil — EscalaFácil</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Portal do Funcionário</h1>
+    <button id="logout-btn" class="btn-back">Logout</button>
+  </header>
+  <main>
+    <section class="portal-section">
+      <h2>Minha Escala Mensal</h2>
+      <div class="escala-controls">
+        <button id="prev-month">←</button>
+        <span id="mes-ano"></span>
+        <button id="next-month">→</button>
+        <button id="request-off-btn">Solicitar Folga</button>
+      </div>
+      <div id="calendar-header" class="calendar-row">
+        <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div>
+        <div>Qui</div><div>Sex</div><div>Sáb</div>
+      </div>
+      <div id="calendar" class="calendar-grid"></div>
+    </section>
+
+    <section class="portal-section">
+      <h2>Solicitar Troca</h2>
+      <label>Dia: <select id="swap-day"></select></label>
+      <label>Com colega: <select id="swap-with"></select></label>
+      <button id="swap-request">Enviar Solicitação</button>
+      <ul id="swap-list" class="swap-list"></ul>
+    </section>
+
+    <section class="portal-section">
+      <h2>Chat</h2>
+      <div id="chat-window" class="chat-window"></div>
+      <div class="chat-input">
+        <input id="chat-msg" placeholder="Mensagem..." />
+        <button id="chat-send">Enviar</button>
+      </div>
+    </section>
+
+    <section class="portal-section">
+      <h2>Minha Conta</h2>
+      <p id="me-info"></p>
+      <form id="change-pass-form">
+        <input type="password" id="old-pass" placeholder="Senha atual" />
+        <input type="password" id="new-pass" placeholder="Nova senha" />
+        <input type="password" id="new-pass2" placeholder="Repita nova senha" />
+        <button type="submit">Alterar Senha</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/pages/esc_employee.js"></script>
+</body>
+</html>
